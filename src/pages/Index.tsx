@@ -92,9 +92,7 @@ const Hero = () => (
       transition={{ duration: 0.6, delay: 0.6 }}
     >
       <a
-        href="https://t.me/"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="/auth"
         className="px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold text-lg hover:brightness-110 transition-all duration-300 glow-border text-center"
       >
         Присоединиться
@@ -212,9 +210,7 @@ const CTA = () => (
         Присоединяйтесь к сообществу молодых людей, которые растут вместе.
       </p>
       <a
-        href="https://t.me/"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="/auth"
         className="relative z-10 inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold text-lg hover:brightness-110 transition-all duration-300 glow-border"
       >
         Начать сейчас →
