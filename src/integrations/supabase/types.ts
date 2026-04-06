@@ -14,7 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      matches: {
+        Row: {
+          created_at: string
+          id: string
+          match_score: number | null
+          matched_id: string
+          requester_id: string
+          status: Database["public"]["Enums"]["match_status"] | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          match_score?: number | null
+          matched_id: string
+          requester_id: string
+          status?: Database["public"]["Enums"]["match_status"] | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          match_score?: number | null
+          matched_id?: string
+          requester_id?: string
+          status?: Database["public"]["Enums"]["match_status"] | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "matches_matched_id_fkey"
+            columns: ["matched_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "matches_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          city: string | null
+          created_at: string
+          full_name: string
+          goal: Database["public"]["Enums"]["user_goal"] | null
+          id: string
+          interests: string[] | null
+          languages: string[] | null
+          onboarding_completed: boolean | null
+          skill_level: Database["public"]["Enums"]["skill_level"] | null
+          telegram_username: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          city?: string | null
+          created_at?: string
+          full_name?: string
+          goal?: Database["public"]["Enums"]["user_goal"] | null
+          id?: string
+          interests?: string[] | null
+          languages?: string[] | null
+          onboarding_completed?: boolean | null
+          skill_level?: Database["public"]["Enums"]["skill_level"] | null
+          telegram_username?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          city?: string | null
+          created_at?: string
+          full_name?: string
+          goal?: Database["public"]["Enums"]["user_goal"] | null
+          id?: string
+          interests?: string[] | null
+          languages?: string[] | null
+          onboarding_completed?: boolean | null
+          skill_level?: Database["public"]["Enums"]["skill_level"] | null
+          telegram_username?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +118,15 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      match_status: "pending" | "accepted" | "declined"
+      skill_level: "beginner" | "intermediate" | "advanced"
+      user_goal:
+        | "exam"
+        | "language"
+        | "hackathon"
+        | "debate"
+        | "project"
+        | "other"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +253,17 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      match_status: ["pending", "accepted", "declined"],
+      skill_level: ["beginner", "intermediate", "advanced"],
+      user_goal: [
+        "exam",
+        "language",
+        "hackathon",
+        "debate",
+        "project",
+        "other",
+      ],
+    },
   },
 } as const
